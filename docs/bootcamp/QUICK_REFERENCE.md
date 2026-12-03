@@ -2,6 +2,8 @@
 
 A cheat sheet of commonly used commands, file locations, and reference tables.
 
+**Revision:** 2 | **Resource safety:** 🛡️ Preserve assigned groups | **Reset:** Redeploy or instructor assistance
+
 ---
 
 ## Key Commands
@@ -63,8 +65,8 @@ az account set --subscription "<subscription-id>"
 # List resource groups
 az group list --output table
 
-# Create a resource group
-az group create --name <name> --location eastus
+# Inspect your pre-created resource group; use YOUR roster number.
+az group show --name rg-allclear-p07
 
 # List Azure OpenAI deployments
 az cognitiveservices account deployment list \
@@ -91,15 +93,18 @@ azd up
 # Deploy only infrastructure
 azd provision
 
-# Deploy only application
+# Redeploy application code without deleting the resource group
 azd deploy
 
 # View environment variables
 azd env get-values
 
-# Tear down resources
-azd down
 ```
+
+**Do not run `azd down` or `az group delete`.** Assigned resource groups are
+pre-created and reused across labs. These project configurations block teardown
+through a required `predown` hook; do not remove or bypass it. Ask your instructor
+for an approved reset. Local hooks do not replace Azure permission restrictions.
 
 ### Python / pip
 

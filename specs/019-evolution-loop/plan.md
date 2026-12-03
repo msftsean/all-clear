@@ -156,6 +156,73 @@ installation reproducibility/manifest-lock alignment, not an Azure runtime
 change: no deployment, login or signal writes; budgets remain five of nine
 deployments and ten signal POSTs.
 
+## Independent Build Your Own repositories (2026-12-03)
+
+**Status:** Local starter implementation prepared; remote publication/settings
+and non-admin student acceptance are separate gates.
+
+The implementation target is the external EMU starter
+`AllClearOrg/build-your-own`, reviewed at
+`05f3ebccf3d40e2ea5144e6bdd39bed3006cd122`, not this application's `.devcontainer`.
+Keep its revised README, repository-destination helper, setup changes, Copilot
+instructions, focused tests and instructor publication checklist isolated in the
+session's `files/build-your-own` workspace for reviewed instructor publication.
+This checkout receives only the directly related specification record.
+
+Template copies create private `AllClearOrg/pNN-project` repositories. The
+alternative creates an empty destination, clones with a separate `starter`
+remote, disables source pushes and explicitly sets destination `origin`.
+Missing creation/access permission leads to an instructor handoff. Codespaces
+must start on the destination; managed-user personal repositories are not an
+alternative. Existing `.env` content is preserved, required SDK failures stop
+readiness, and optional Copilot installation behavior is unchanged.
+
+Verify actual fetch/push destinations, including URL rewrites and additional
+remotes, without modifying configuration. Run the existing Linux unittest suite
+plus temporary-repository coverage for these checks, setup failure/environment
+preservation and the README's exact clone/push block. Also run Bash syntax,
+devcontainer JSON and whitespace checks. No application runtime, dependency,
+Azure resource or organization-wide permission change is required.
+
+The inspected starter is not a template; its existing ruleset covers only the
+default branch. Instructor application must enable template status and review
+repository-scoped all-branch/tag restrictions and authorized bypass membership.
+Do not treat local checks, admin access or instructions as server authorization.
+Standing Git/GitHub write restrictions reserve enterprise publication/settings
+for Sean. A non-admin student copy/Codespace/destination-push pilot remains
+necessary before declaring the hosted class path ready.
+
+## Preserve pre-created participant resource groups (2026-12-03)
+
+Add an unconditional fail-closed `predown` hook to the root `azure.yaml` and both
+standalone Lab 06 configurations. Keep it inline so each copied lab configuration
+is independently protected, with `continueOnError: false`, explicit `sh`, a clear
+error on stderr and exit code 1. Preserve all services, infrastructure settings
+and existing `postdeploy` behavior. No bypass or resource-name-dependent branch.
+
+Replace participant group-deletion cleanup instructions and the corresponding
+quick reference/preflight guidance with non-destructive redeploy and an instructor
+handoff for data/infrastructure reset. Keep the instructional YAML examples in
+sync so students do not accidentally replace the guard when following the lab.
+Document that effective Azure permissions must separately exclude group deletion;
+a local hook does not restrict direct Azure API access, other projects or a
+modified configuration. No Azure operations or CLI-binary changes are needed.
+
+Add `tests/quickstart/test_teardown_safety.py` with direct hook execution for all
+three configurations, set/unset resource-group cases, a sentinel proving later
+teardown statements are not reached, and the safe installed azd hook-only runner
+against temporary copies. Run
+`python -m pytest tests/quickstart/test_teardown_safety.py -q`, Ruff lint/format and
+`git diff --check`. Never run `azd down`, even as a negative test. This change
+does not touch the bounded incident pipeline, mock mode, Azure resources or roles.
+
+Local verification: nine focused tests passed with azd 1.37.3, including safe
+hook-runner execution for all three configurations. The deliberately empty
+starter service was completed only in its temporary fixture so azd could load
+the configuration; root/solution service definitions were unchanged. Ruff
+lint/format passed. No live teardown, Azure permission change or publication was
+performed; participants need the updated configurations before the guard applies.
+
 ## Verification Matrix
 
 | Surface | Command or check |

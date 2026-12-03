@@ -127,6 +127,47 @@ description: "Completed task ledger for All Clear consolidation"
   installation after checkout/source verification in an activated clean
   isolated venv; setup excluded from the deployment estimate.
 
+## Independent Build Your Own repositories (2026-12-03)
+
+**Status:** Local starter changes only; instructor publication and student pilot pending.
+
+- [x] T601 Inspect the actual EMU starter, its template status and existing
+  branch rules. Establish an isolated local snapshot without modifying this
+  application's setup or unrelated worktree changes.
+- [x] T602 Add offline regressions and implement destination/remote checks,
+  existing `.env` preservation and explicit required SDK failure behavior.
+- [x] T603 Rewrite student instructions for template copy, safe clone-to-new-repo,
+  denied-permission handoff, destination-only Codespaces, local alternative and
+  first push. Preserve Azure authentication/resource constraints.
+- [x] T604 Prepare the instructor-operated template/protection/publication
+  checklist, including all-branch/tag coverage and non-admin acceptance.
+- [x] T605 Run the starter Linux unittest suite: 16 tests passed, including the
+  actual README copy block against local source/destination repositories.
+- [x] T606 Finish release syntax/JSON/whitespace checks and package the reviewed
+  starter changes for Sean's publication. Linux suite: 16 passed; new Python
+  files pass Ruff lint/format; Bash syntax and devcontainer JSON pass.
+  Seven-file patch and full starter ZIP have SHA-256 manifests and verified
+  archive contents. No enterprise write was performed under the standing
+  backup-only Git/GitHub write restriction.
+- [ ] T607 After authorized publication/settings, verify a non-admin student
+  creates a private project, starts its authorized Codespace and pushes only
+  to the destination. Do not claim hosted readiness before this pilot.
+
+## Preserve pre-created participant resource groups (2026-12-03)
+
+- [x] T701 Reproduce missing teardown guards with offline regressions for the
+  root project and both standalone Lab 06 configurations.
+- [x] T702 Add unconditional, failing `predown` hooks with no continue-on-error
+  or override. Preserve deployment hooks, services and infrastructure blocks.
+- [x] T703 Replace participant group-deletion cleanup instructions and synchronize
+  YAML examples, reset guidance, quick reference, preflight and active spec/plan.
+- [x] T704 Verify direct hook failures, set/unset group cases and safe azd
+  hook-only execution against temporary configurations. Run focused pytest,
+  Ruff lint/format and whitespace checks. Never invoke live teardown or claim
+  Azure permissions changed. Nine tests passed with installed azd 1.37.3;
+  Ruff lint/format passed. Only the intentionally empty starter service was
+  completed inside its temporary test fixture; the source exercise stays intact.
+
 ## Post-Consolidation Privacy Hardening (2026-11-12)
 
 - [x] T401 Fail closed on session-history retrieval until a verified

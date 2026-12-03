@@ -133,6 +133,52 @@ language, required safety gates, and active verification expectations.
   reproducibility correction MUST NOT be represented as a new deployed
   application version or proof that pending remote CI has passed.
 
+### Independent Build Your Own repositories (2026-12-03)
+
+- The external class starter at
+  `established-corp-emu-enterprise.ghe.com/AllClearOrg/build-your-own` MUST offer a
+  permissions-aware path to an independent private `AllClearOrg/pNN-project`
+  repository. A clone alone MUST NOT be described as a new hosted repository.
+- Template creation is the primary path and MUST depend on actual template
+  configuration. A safe clone-to-empty-repository alternative MUST disable the
+  source remote's push URL and explicitly configure the student's destination.
+  Denied creation or access MUST lead to an instructor handoff, not a policy bypass.
+- Students MUST open their working Codespace on the destination, never the shared
+  starter. Managed-user personal repositories MUST NOT be offered as a Codespaces
+  fallback. An approved local Dev Containers route MAY be documented.
+- Starter setup MUST reject shared, missing, ambiguous or mismatched Git
+  destinations, preserve existing `.env` files, and never report required SDK
+  installation failure as successful readiness. Local checks MUST NOT be
+  represented as server-side authorization or proof of Azure connectivity.
+- Instructor-operated template settings and all-branch/tag push restrictions MUST
+  be verified independently from code publication and student destination access.
+  Existing default-branch protection alone MUST NOT be claimed as all-ref coverage.
+- Offline regressions MUST cover destination checks, setup failures and the actual
+  documented copy commands using isolated repositories. Hosted readiness MUST
+  require a non-admin student pilot after authorized publication.
+- This change MUST NOT alter the incident pipeline, safety controls, mock mode,
+  Azure resources, credentials or organization-wide repository permissions.
+
+### Preserve pre-created participant resource groups (2026-12-03)
+
+- The root project and both standalone Lab 06 `azure.yaml` configurations MUST
+  reject `azd down` through a required project-level `predown` hook that exits
+  nonzero and does not continue on error.
+- The guard MUST block teardown regardless of whether `AZURE_RESOURCE_GROUP` is
+  set. It MUST NOT offer a force, purge or environment-variable override.
+- Participant instructions MUST preserve numbered pre-created resource groups,
+  remove group-deletion cleanup commands, and direct application updates to
+  `azd deploy` in the existing environment. Data/infrastructure reset and final
+  cost cleanup MUST be instructor-owned; redeploy MUST NOT be called a data reset.
+- Verification MUST run the hook in isolation and through `azd hooks run predown`,
+  never `azd down` or any live Azure delete operation.
+- Local hooks MUST NOT be claimed as an Azure authorization boundary or a global
+  CLI change. Administrators MUST separately ensure effective participant roles
+  do not grant resource-group deletion. No live RBAC or resource change is
+  authorized by this repository correction.
+- Runtime safety controls, incident/report history, mock mode, deployment hooks
+  and existing service/infrastructure configuration MUST remain unchanged.
+
 ### Key Entities
 
 - **Signal**: An attributable inbound report received from any supported channel.
