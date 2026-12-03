@@ -73,6 +73,23 @@ description: "Completed task ledger for All Clear consolidation"
 - [x] T392 Confirm `CONTEXT.md`, the Constitution, this spec pack, and active
   templates use the same incident-triage vocabulary.
 
+## Preserve pre-created participant resource groups (2026-12-03)
+
+- [x] T701 Reproduce missing teardown guards with offline regressions for the
+  root project and both standalone Lab 06 configurations.
+- [x] T702 Add unconditional, failing `predown` hooks with no continue-on-error
+  or override. Preserve deployment hooks, services and infrastructure blocks.
+- [x] T703 Replace participant group-deletion cleanup instructions and synchronize
+  YAML examples, reset guidance, quick reference, preflight and active spec/plan.
+- [x] T704 Verify direct hook failures, set/unset group cases and safe azd
+  hook-only execution against temporary configurations. Run focused pytest,
+  Ruff lint/format and whitespace checks without live teardown. Nine tests
+  passed with azd 1.37.3; lint/format passed. Service, infrastructure and
+  postdeploy configuration match main after excluding the new guard.
+- [x] T705 Port only the teardown fix onto current main, preserve main's
+  participant documentation, and add its regressions to the existing smoke CI
+  workflow with explicit test dependencies and a known azd version.
+
 ## Post-Consolidation Privacy Hardening (2026-11-12)
 
 - [x] T401 Fail closed on session-history retrieval until a verified

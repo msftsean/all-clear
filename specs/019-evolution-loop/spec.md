@@ -92,6 +92,26 @@ language, required safety gates, and active verification expectations.
   output MUST NOT clear that flag; PII alone MUST trigger escalation for otherwise
   benign requests without changing severity/SLA.
 
+### Preserve pre-created participant resource groups (2026-12-03)
+
+- The root project and both standalone Lab 06 `azure.yaml` configurations MUST
+  reject `azd down` through a required project-level `predown` hook that exits
+  nonzero and does not continue on error.
+- The guard MUST block teardown regardless of whether `AZURE_RESOURCE_GROUP` is
+  set. It MUST NOT offer a force, purge or environment-variable override.
+- Participant instructions MUST preserve numbered pre-created resource groups,
+  remove group-deletion cleanup commands, and direct application updates to
+  `azd deploy` in the existing environment. Data/infrastructure reset and final
+  cost cleanup MUST be instructor-owned; redeploy MUST NOT be called a data reset.
+- Verification MUST run the hook in isolation and through `azd hooks run predown`,
+  never `azd down` or any live Azure delete operation.
+- Local hooks MUST NOT be claimed as an Azure authorization boundary or a global
+  CLI change. Administrators MUST separately ensure effective participant roles
+  do not grant resource-group deletion. No live RBAC or resource change is
+  authorized by this repository correction.
+- Runtime safety controls, incident/report history, mock mode, deployment hooks
+  and existing service/infrastructure configuration MUST remain unchanged.
+
 ### Key Entities
 
 - **Signal**: An attributable inbound report received from any supported channel.

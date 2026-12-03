@@ -173,7 +173,8 @@ Before the session, verify:
 
 ## 7. 20-participant dress rehearsal
 
-Use disposable resource groups and delete them after the run.
+Use staff-approved rehearsal resources; never delete numbered participant
+resource groups as part of the rehearsal.
 
 1. [ ] Assign `p01`–`p20` and verify no duplicate APIM names.
 2. [ ] Confirm all participants can run `az account show`.
@@ -194,28 +195,32 @@ Use disposable resource groups and delete them after the run.
 17. [ ] Attach the Application Insights logger and API diagnostics.
 18. [ ] Confirm requests, latency, and 401/429 response codes are queryable.
 19. [ ] Capture names, URLs, timestamps, and failures in the event log.
-20. [ ] Delete every rehearsal APIM instance and resource group, then verify
-      deletion.
+20. [ ] Record all rehearsal resources for authorized staff cleanup. Preserve
+      assigned participant resource groups and resources needed by later labs.
 
-If any participant cannot create a resource group, staff must pre-create the
-group and grant the participant only the required APIM scope before step 5.
+Staff must pre-create numbered participant resource groups and grant only the
+required APIM scope before step 5. Participants must not create or delete groups.
 
 ## 8. Cleanup and event-day stop conditions
 
-At the end of the stage, delete participant gateways and resource groups, and
-verify that deletion completes:
+At the end of the stage, preserve numbered participant resource groups and
+resources needed by later labs. Record an inventory for authorized staff review:
 
 ```bash
-az group delete --name "$RG" --yes --no-wait
-az group exists --name "$RG"
+az group show --name "$RG" --query '{name:name,location:location}' -o table
+az resource list --resource-group "$RG" --query '[].{name:name,type:type}' -o table
 ```
 
-Repeat `az group exists` until it returns `false`; `--no-wait` only starts the
-deletion. Keep a written list of every participant RG and APIM name so no
-orphaned global resource survives the event.
+Do not use `azd down` or `az group delete` to reset participant labs. The project
+and Lab 06 templates block `azd down` through a required `predown` hook; it is an
+accidental-deletion safeguard, not an Azure authorization boundary. Verify that
+participant effective permissions, including inherited roles, do not allow
+resource-group deletion. No permissions change is implied by the hook.
 
-Keep the shared backend until the facilitator confirms all demos are complete,
-then delete it and its resource group. Stop provisioning attempts when the
+Keep a written list of every participant RG and APIM name. Final resource cleanup
+and cost management belong to authorized staff after the facilitator confirms
+all labs and demos are complete, not to participant teardown commands.
+Stop provisioning attempts when the
 subscription returns repeated 429s, a provider is not registered, or any
 deployment exceeds the stated 10-minute APIM / 45-minute full-stack budget;
 switch to the shared-backend or pre-created-gateway fallback instead.

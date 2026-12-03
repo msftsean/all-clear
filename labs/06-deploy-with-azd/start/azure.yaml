@@ -43,8 +43,17 @@ infra:
   # TODO: Set path to './infra'
   # TODO: Set module to 'main'
 
-# Optional: Define hooks for custom scripts
-# hooks:
+# Keep this guard when completing the deployment exercises.
+hooks:
+  predown:
+    shell: sh
+    continueOnError: false
+    interactive: false
+    run: |
+      echo "ERROR: azd down is blocked. Participant resource groups are pre-created and must not be deleted." >&2
+      echo "Use azd deploy to redeploy application code. Ask your instructor for an approved reset." >&2
+      exit 1
+# Optional: Add custom scripts alongside predown.
 #   postdeploy:
 #     shell: sh
 #     run: |

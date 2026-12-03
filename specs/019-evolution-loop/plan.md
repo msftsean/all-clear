@@ -61,6 +61,39 @@ Constitution and replace the active spec, plan, and task ledger with this
 consolidation record. Update templates so future work performs the current
 Constitution Check.
 
+## Preserve pre-created participant resource groups (2026-12-03)
+
+Apply the teardown-only changes from `7499838` to current `main`, preserving
+main's participant guidance and excluding overnight deployment history and
+Build Your Own starter-workflow changes.
+
+Add an unconditional fail-closed `predown` hook to the root `azure.yaml` and both
+standalone Lab 06 configurations. Keep it inline so each copied lab configuration
+is independently protected, with `continueOnError: false`, explicit `sh`, a clear
+error on stderr and exit code 1. Preserve all services, infrastructure settings
+and existing `postdeploy` behavior. No bypass or resource-name-dependent branch.
+
+Replace participant group-deletion cleanup instructions and the corresponding
+quick reference/preflight guidance with non-destructive redeploy and an instructor
+handoff for data/infrastructure reset. Keep the instructional YAML examples in
+sync so students do not accidentally replace the guard when following the lab.
+Document that effective Azure permissions must separately exclude group deletion;
+a local hook does not restrict direct Azure API access, other projects or a
+modified configuration. No Azure operations or CLI-binary changes are needed.
+
+Use `tests/quickstart/test_teardown_safety.py` for direct hook execution against
+all three configurations, set/unset resource-group cases, a sentinel proving
+later teardown statements are not reached, and the installed azd hook-only
+runner against temporary copies. Run
+`python -m pytest tests/quickstart/test_teardown_safety.py -q`, Ruff lint/format and
+`git diff --check`. Complete the intentionally empty starter service only inside
+its temporary test fixture.
+
+Run these same tests in the existing offline smoke workflow with explicit test
+dependencies and azd 1.37.3. Require green PR checks before merge; do not run live
+teardown. This change preserves the Constitution's bounded incident pipeline,
+PII/audit/escalation controls and credential-free mock mode.
+
 ## Verification Matrix
 
 | Surface | Command or check |

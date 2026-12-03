@@ -168,7 +168,20 @@ infra:
   provider: bicep
   path: ./infra
   module: main
+
+hooks:
+  predown:
+    shell: sh
+    continueOnError: false
+    interactive: false
+    run: |
+      echo "ERROR: azd down is blocked. Participant resource groups are pre-created and must not be deleted." >&2
+      echo "Use azd deploy to redeploy application code. Ask your instructor for an approved reset." >&2
+      exit 1
 ```
+
+Preserve `predown` and any other existing hooks when completing the configuration.
+The guard blocks teardown, not deployment.
 
 `remoteBuild: false` is important for the lab: `azd up` builds locally and pushes directly to Azure Container Registry. This avoids ACR Tasks queues that can stall on fresh registries. Codespaces provides Docker; local users need Docker Desktop or an equivalent daemon.
 
@@ -583,23 +596,25 @@ curl -s "$BACKEND_URL/api/health" | jq .build
 
 ---
 
-## Task 9: Clean Up (When Done with Lab)
+## Task 9: Preserve the Assigned Resource Group
 
-### 9.1 Delete All Resources
+### 9.1 Redeploy Without Teardown
 
-**Warning:** This permanently deletes all Azure resources!
-
-```bash
-azd down
-```
-
-Confirm when prompted.
-
-### 8.2 Verify Deletion
+Your numbered resource group is pre-created, reused by other labs, and must not
+be deleted. The required project-level `predown` hook rejects `azd down` before
+teardown. Keep it in `azure.yaml`; do not remove or bypass it.
 
 ```bash
-az group show --name $RG 2>/dev/null || echo "Resource group deleted"
+# Redeploy application code in your existing environment.
+azd deploy
 ```
+
+### 9.2 Request an Approved Reset
+
+For a data or infrastructure reset, ask your instructor. Do not run
+`az group delete` or try to recreate the group. Redeployment preserves existing
+data, including incidents and reports; it is not a data-reset command.
+Keep the environment for the next lab. Staff manage final cleanup and costs.
 
 ---
 
@@ -706,7 +721,7 @@ Your All Clear incident-triage system is now running in production on Azure Cont
 | `azd deploy`            | Only deploy application        |
 | `azd show`              | Show deployed resources        |
 | `azd env get-values`    | Show all environment variables |
-| `azd down`              | Delete all resources           |
+| `azd down`              | Blocked: preserve the assigned resource group |
 
 ---
 
