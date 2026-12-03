@@ -2,6 +2,8 @@
 
 A cheat sheet of commonly used commands, file locations, and reference tables.
 
+**Revision:** 2 | **Resource safety:** 🛡️ Preserve assigned groups | **Reset:** Redeploy or instructor assistance
+
 ---
 
 ## Key Commands
@@ -209,8 +211,7 @@ The lab runs fully in mock mode. Azure deployment is optional and uses resource 
 # Login to Azure
 az login
 
-# Create resource group
-az group create --name rg-allclear-pNN --location eastus2
+# Use the existing group assigned to your roster number; do not create a group.
 
 # View resource group
 az group show --name rg-allclear-pNN --output table
@@ -240,15 +241,19 @@ azd up
 # Deploy only infrastructure (Bicep)
 azd provision
 
-# Deploy only application code
+# Redeploy application code without deleting the resource group
 azd deploy
 
 # View environment variables
 azd env get-values
 
-# Tear down resources
-azd down
 ```
+
+**Do not run `azd down` or `az group delete`.** Assigned resource groups are
+pre-created and reused across labs. The project and Lab 06 configurations block
+teardown through a required `predown` hook; do not remove or bypass it. Ask your
+instructor for an approved reset. Local hooks do not replace Azure permission
+restrictions, and redeploying does not clear incident/report history.
 
 ### Voice Health Check
 ```bash

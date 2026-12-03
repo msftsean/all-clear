@@ -6,6 +6,8 @@
 | 📊 **Difficulty**    | ⭐⭐⭐ Advanced  |
 | 🎯 **Prerequisites** | None required for the All Clear workshop (deeper labs optional) |
 
+**Revision:** 2 | **Resource safety:** 🛡️ Assigned groups retained | **Reset:** Redeploy or instructor assistance
+
 ---
 
 > 🚀 **Event path (required):** use the facilitator's already-running backend
@@ -29,7 +31,7 @@ Checkpoints:
 □ Step 7: Seed the knowledge base (optional deep dive)
 □ Step 8: Verify Deployment and Cosmos persistence (optional deep dive)
 □ Step 9: View Logs and Monitoring (optional deep dive)
-□ Step 10: Clean Up (optional deep dive)
+□ Step 10: Preserve the assigned resource group (optional deep dive)
 ```
 
 ---
@@ -102,7 +104,20 @@ infra:
   provider: bicep
   path: ./infra
   module: main
+
+hooks:
+  predown:
+    shell: sh
+    continueOnError: false
+    interactive: false
+    run: |
+      echo "ERROR: azd down is blocked. Participant resource groups are pre-created and must not be deleted." >&2
+      echo "Use azd deploy to redeploy application code. Ask your instructor for an approved reset." >&2
+      exit 1
 ```
+
+Keep the required `predown` hook and any other existing hooks when editing the
+configuration. It blocks teardown, not deployment.
 
 This tells azd:
 
@@ -501,17 +516,27 @@ az containerapp logs show \
 2. 🔍 Find your Log Analytics workspace
 3. 📝 Run queries to analyze All Clear
 
-### 🔹 Step 9: Clean Up (When Done)
+### 🔹 Step 9: Keep Your Assigned Resource Group
 
-When you're finished with the lab, clean up Azure resources to avoid charges:
+Your numbered resource group, such as `rg-allclear-p07`, is pre-created and reused
+across labs. Do not delete it or its shared resources. The root, starter and
+solution `azure.yaml` files include a required `predown` hook that blocks
+`azd down` with an error before teardown. Preserve this hook when editing or
+copying the configuration.
 
 ```bash
-# 🗑️ Delete all resources created by azd
-azd down
-
-# ⚠️ Confirm deletion when prompted
-# This removes ALL resources in the resource group
+# Update application code in the already-configured environment without teardown.
+azd deploy
 ```
+
+For a data or infrastructure reset, stop and ask your instructor. Do not remove
+the hook, use `az group delete`, or try to recreate your assigned group.
+Redeployment does not clear incident/report history.
+
+The hook prevents accidental project teardown; it is not an Azure authorization
+boundary. Administrators must ensure participant access does not grant resource
+group deletion, including through inherited roles. This lab change does not
+modify Azure permissions or stop ongoing charges; final cleanup is staff-owned.
 
 ---
 
